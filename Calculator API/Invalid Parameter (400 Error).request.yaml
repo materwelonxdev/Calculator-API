@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/add?a=abc&b=2"
+method: GET
+queryParams:
+  a: abc
+  b: "2"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 400', () => pm.response.to.have.status(400));
+      pm.test('Returns error message', () => pm.expect(pm.response.json().error).to.be.a('string'));
+    language: text/javascript
+order: 8000
